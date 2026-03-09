@@ -1,0 +1,11 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <mask id="moonMask">
+      <rect x="0" y="0" width="120" height="120" fill="black" />
+      <circle cx="60" cy="60" r="40" fill="white" />
+      <circle cx="42" cy="42" r="32" fill="black" />
+    </mask>
+  </defs>
+
+  <rect x="0" y="0" width="120" height="120" fill="white" mask="url(#moonMask)" />
+</svg>
