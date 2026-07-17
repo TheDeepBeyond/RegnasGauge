@@ -6,14 +6,6 @@
   body {
     background: #eeeeee;
   }
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-<title>レグナス時間ゲージ</title>
-<style>
-  body {
-    background: #eeeeee;
-  }
 
   .gauge {
     width: 240px;
@@ -99,92 +91,6 @@
     const ss = String(offset % 60).padStart(2, "0");
     document.getElementById("phaseText").textContent =
       `（${phase}時間 ${mm}:${ss} / 12:00）`;
-
-    requestAnimationFrame(updateGauge);
-  }
-
-  updateGauge();
-</script>
-
-<hr noshade size="1">
-<div align="right">
-  レグナス時間ゲージ:
-  <a href="https://x.com/Kana_Bananan" target="_blank">ばな奈</a> /
-  <a href="https://github.com/TheDeepBeyond/RegnasGauge" target="_blank">GitHub</a>
-</div>
-
-</body>
-</html>
-
-  .gauge {
-    width: 240px;
-    height: 240px;
-  }
-
-  #gaugeContainer {
-    text-align: center;
-  }
-</style>
-</head>
-<body>
-
-<div id="gaugeContainer">
-
-  <svg class="gauge" viewBox="0 0 120 120">
-
-    <!-- 背景の塗りつぶし四角 -->
-    <rect id="bgRect" x="0" y="0" width="120" height="120"
-          fill="#77bbee" rx="8" />
-
-    <!-- 背景リング -->
-    <circle cx="60" cy="60" r="50"
-      fill="none" stroke="#444" stroke-width="10"/>
-
-    <!-- 進捗リング -->
-    <circle id="phaseGauge" cx="60" cy="60" r="50"
-      fill="none" stroke="#ffffff" stroke-width="10"
-      stroke-linecap="butt"
-      stroke-dasharray="314" stroke-dashoffset="314"
-      transform="rotate(-90 60 60)" />
-
-    <!-- 中央アイコン -->
-    <image id="phaseIcon" href="day.svg"
-      x="30" y="30" width="60" height="60" />
-  </svg>
-
-  <!-- 昼/夜の経過時間表示 -->
-  <div id="phaseText" style="margin-top: 8px; font-size: 18px;"></div>
-
-</div>
-
-<script>
-  const baseTime = new Date(2025, 11, 18, 10, 54, 0);
-  const cycleSec = 720;
-
-  function updateGauge() {
-    const now = new Date();
-    const diffSec = Math.floor((now - baseTime) / 1000);
-    const cycleIndex = Math.floor(diffSec / cycleSec);
-    const offset = diffSec % cycleSec;
-    const phase = cycleIndex % 2 === 0 ? "昼" : "夜";
-
-    // 背景色の切り替え
-    document.getElementById("bgRect")
-      .setAttribute("fill", phase === "昼" ? "#77bbee" : "#223355");
-
-    // ゲージ進捗
-    document.getElementById("phaseGauge")
-      .setAttribute("stroke-dashoffset", 314 * (1 - offset / cycleSec));
-
-    // アイコン切り替え
-    const icon = document.getElementById("phaseIcon");
-    icon.setAttribute("href", phase === "昼" ? "day.svg" : "night.svg");
-
-    // 昼/夜の経過時間表示
-    const mm = String(Math.floor(offset / 60)).padStart(2, "0");
-    const ss = String(offset % 60).padStart(2, "0");
-    document.getElementById("phaseText").textContent =
-      `${phase}時間 ${mm}:${ss} / 12:00`;
 
     requestAnimationFrame(updateGauge);
   }
